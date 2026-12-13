@@ -30,7 +30,7 @@ ul{color:var(--muted);padding-left:22px}li{margin:8px 0}.note{border-left:3px so
 <section class="slide active">
 <div class="eyebrow">Computational Intelligence · Research Reimplementation</div>
 <h1>Smart Greenhouse<br>Fuzzy Logic Control and Simulation</h1>
-<p class="lead">A software implementation of fuzzy control strategies for regulating temperature, relative humidity, soil moisture, and illumination in a small-scale greenhouse model.</p>
+<p class="lead">A software implementation of fuzzy control strategies for regulating temperature, relative humidity, soil moisture, and illumination in a small-scale greenhouse model.</p><p class="small">Reference study: <em>Application of Fuzzy Logic and IoT in a Small-Scale Smart Greenhouse System</em></p>
 <div class="grid">
 <div class="card"><h3>Project Team</h3><p>Amir Ashkan Ghasemi<br>Matin Matbouei<br>Ali Bakhtarian</p></div>
 <div class="card"><h3>Academic Information</h3><p>Instructor: Dr. Afshari<br>Course: Computational Intelligence<br>Islamic Azad University, South Tehran Branch</p></div>
@@ -77,15 +77,15 @@ aggregated_output = max(all_clipped_outputs)</pre>
 <div class="card"><h3>Trapezoidal membership function</h3><p><code>trapmf(x, a, b, c, d)</code> defines a trapezoidal set with a plateau between the two inner parameters.</p></div>
 </div>
 <pre>def trimf(x, a, b, c):
-    return min(
-        clip((x-a)/(b-a), 0, 1),
-        clip((c-x)/(c-b), 0, 1)
+    return np.minimum(
+        np.clip((x-a)/(b-a), 0, 1),
+        np.clip((c-x)/(c-b), 0, 1)
     )
 
 def trapmf(x, a, b, c, d):
-    left  = clip((x-a)/(b-a), 0, 1)
-    right = clip((d-x)/(d-c), 0, 1)
-    return min(left, right)</pre>
+    left = np.clip((x-a)/(b-a), 0, 1)
+    right = np.clip((d-x)/(d-c), 0, 1)
+    return np.minimum(left, right)</pre>
 <p class="small">The actual implementation also handles vertical shoulders and degenerate triangular cases to avoid division by zero.</p>
 </section>
 <section class="slide">
