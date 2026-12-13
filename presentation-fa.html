@@ -196,11 +196,15 @@ target_light_val = max(0.0, min(1.0, sun_light + led * 0.5))
 s['light'] = s['light'] + 0.2 * (target_light_val - s['light'])</code></pre></div>
 </section>
 <section class="slide" data-section="2" data-time="1:05" data-title="تنظیمات و کنترل دستی در Streamlit"><div class="kicker">بخش ۳ · رابط کاربری</div><h2>تنظیمات و کنترل دستی در Streamlit</h2>
-<div class="grid four"><article class="card"><h3>دمای مطلوب</h3><p>تعیین نقطه تنظیم دمای داخل گلخانه بر حسب درجه سانتی‌گراد.</p></article><article class="card"><h3>رطوبت مطلوب</h3><p>تعیین نقطه تنظیم رطوبت نسبی هوا بر حسب درصد.</p></article><article class="card"><h3>رطوبت خاک و نور</h3><p>تعیین مقدار مطلوب رطوبت خاک و شدت روشنایی در بازه صفر تا یک.</p></article><article class="card"><h3>فرمان دستی</h3><p>تنظیم درصد عملکرد فن، پمپ آب و LED از پنل کناری.</p></article></div>
-<div class="codebox"><div class="codehead"><span>simulation.py · Streamlit controls</span><button class="copy" onclick="copyCode(this)">کپی کد</button></div><pre><code>target_temp = st.sidebar.slider("دمای مطلوب (°C)", 15.0, 40.0, 25.0)
+<div class="grid four"><article class="card"><h3>نقاط تنظیم</h3><p>دمای مطلوب، رطوبت نسبی هوا، رطوبت خاک و شدت روشنایی.</p></article><article class="card"><h3>شرایط محیط بیرون</h3><p>دمای بیرون، رطوبت نسبی بیرون و شدت نور خورشید.</p></article><article class="card"><h3>کنترل دستی عملگرها</h3><p>تعیین درصد عملکرد فن، پمپ آب و LED از پنل کناری.</p></article><article class="card"><h3>کنترل خودکار</h3><p>در صورت صفر بودن مقدار دستی، خروجی کنترل‌کننده فازی به کار گرفته می‌شود.</p></article></div>
+<div class="codebox"><div class="codehead"><span>simulation.py · setpoints / outdoor conditions / manual controls</span><button class="copy" onclick="copyCode(this)">کپی کد</button></div><pre><code>target_temp = st.sidebar.slider("دمای مطلوب (°C)", 15.0, 40.0, 25.0)
 target_rh = st.sidebar.slider("رطوبت مطلوب (%)", 20.0, 90.0, 60.0)
 target_light = st.sidebar.slider("شدت روشنایی مطلوب (1-0)", 0.0, 1.0, 0.6)
 target_soil = st.sidebar.slider("رطوبت خاک مطلوب (1-0)", 0.0, 1.0, 0.5)
+
+out_temp = st.sidebar.slider("دمای بیرون (°C)", 10.0, 40.0, 22.0)
+out_rh = st.sidebar.slider("رطوبت بیرون (%)", 10.0, 100.0, 50.0)
+sun_light = st.sidebar.slider("نور خورشید (1-0)", 0.0, 1.0, 0.3)
 
 manual_fan = st.sidebar.slider("فن (%)", 0, 100, 0)
 manual_pump = st.sidebar.slider("پمپ آب (%)", 0, 100, 0)
@@ -220,7 +224,7 @@ if len(s['t_hist']) &gt; 50:
         s[k] = s[k][-50:]</code></pre></div>
 </section>
 <section class="slide" data-section="2" data-time="1:10" data-title="داشبورد، نمودارها و محدودیت‌ها"><div class="kicker">بخش ۳ · پایش و ارزیابی</div><h2>داشبورد، نمودارها و محدودیت‌ها</h2>
-<div class="grid two"><article class="card"><h3>پایش و نمایش</h3><p>داشبورد با Streamlit ساخته شده و شاخص‌های فعلی و چهار نمودار سری زمانی برای دما، رطوبت هوا، رطوبت خاک و شدت نور را نشان می‌دهد.</p></article><article class="card"><h3>محدودیت‌های مدل</h3><p>روابط محیطی ساده‌سازی شده‌اند؛ مدل با داده تجربی اعتبارسنجی نشده و اتصال به حسگرها، عملگرها یا زیرساخت IoT در کد پیاده‌سازی نشده است.</p></article></div>
+<div class="grid two"><article class="card"><h3>پایش و نمایش</h3><p>داشبورد با Streamlit ساخته شده و با Matplotlib شاخص‌های فعلی و چهار نمودار سری زمانی دما، رطوبت هوا، رطوبت خاک و شدت نور را نشان می‌دهد. ظاهر نمودارها با تم روشن یا تیره هماهنگ می‌شود و برچسب‌های فارسی برای نمایش راست‌به‌چپ بازآرایی می‌شوند.</p></article><article class="card"><h3>محدودیت‌های مدل</h3><p>روابط محیطی ساده‌سازی شده‌اند؛ مدل با داده تجربی اعتبارسنجی نشده و اتصال به حسگرها، عملگرها یا زیرساخت IoT در کد پیاده‌سازی نشده است.</p></article></div>
 <div class="codebox"><div class="codehead"><span>simulation.py · metrics and plotting</span><button class="copy" onclick="copyCode(this)">کپی کد</button></div><pre><code>col1.metric("دمای داخل (°C)", f"{s['temp']:.1f}", f"هدف: {target_temp}")
 col2.metric("رطوبت هوا (%)", f"{s['rh']:.1f}", f"هدف: {target_rh}")
 col3.metric("شدت نور", f"{s['light']:.2f}", f"هدف: {target_light}")
