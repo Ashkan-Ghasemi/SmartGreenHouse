@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Greenhouse — Fuzzy Logic Simulation</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--text:#edf3fb;--muted:#a9b8cb;--accent:#70d6b1;--line:#2b3c54}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,Segoe UI,Arial,sans-serif}
+.deck{min-height:100vh;display:grid;place-items:center;padding:30px 18px 90px}
+.slide{display:none;width:min(1100px,100%);min-height:620px;padding:56px 64px;background:linear-gradient(145deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 80px #0005}
+.slide.active{display:flex;flex-direction:column;justify-content:center}
+.eyebrow{color:var(--accent);font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(2.4rem,5vw,4.7rem);line-height:1.08;margin:20px 0}h2{font-size:clamp(1.8rem,3vw,2.7rem);margin:12px 0 24px}h3{margin:0 0 8px;color:var(--accent);font-size:1.05rem}
+p{color:var(--muted);max-width:900px}.lead{font-size:1.25rem;max-width:850px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card p{margin:0}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--muted);margin:5px 5px 0 0;font-size:.88rem}
+.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0}
+.flow span{background:var(--panel2);border:1px solid var(--line);padding:13px 16px;border-radius:12px}.arrow{color:var(--accent);font-size:1.3rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#08101d;border:1px solid var(--line);border-radius:14px;padding:18px;color:#d7e8f7;font: .9rem/1.55 Consolas,monospace}
+.small{font-size:.88rem;color:var(--muted)}.big{font-size:2rem;color:var(--accent);font-weight:700}.footer{position:fixed;bottom:0;left:0;right:0;background:#0b1220ee;border-top:1px solid var(--line);padding:14px 22px;display:flex;justify-content:center;align-items:center;gap:16px}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:10px 18px;border-radius:10px;cursor:pointer}button:hover{border-color:var(--accent)}#counter{color:var(--muted);min-width:76px;text-align:center}
+ul{color:var(--muted);padding-left:22px}li{margin:8px 0}.note{border-left:3px solid var(--accent);padding:12px 18px;background:#70d6b110;color:var(--muted);margin-top:16px}
+@media(max-width:700px){.slide{padding:32px 22px;min-height:75vh}.grid{grid-template-columns:1fr}.flow{gap:7px}.flow span{padding:9px 11px}}
+</style>
+</head>
+<body>
+<main class="deck">
+<section class="slide active">
+<div class="eyebrow">Computational Intelligence · Research Reimplementation</div>
+<h1>Smart Greenhouse<br>Fuzzy Logic Control and Simulation</h1>
+<p class="lead">A software implementation of fuzzy control strategies for regulating temperature, relative humidity, soil moisture, and illumination in a small-scale greenhouse model.</p>
+<div class="grid">
+<div class="card"><h3>Project Team</h3><p>Amir Ashkan Ghasemi<br>Matin Matbouei<br>Ali Bakhtarian</p></div>
+<div class="card"><h3>Academic Information</h3><p>Instructor: Dr. Afshari<br>Course: Computational Intelligence<br>Islamic Azad University, South Tehran Branch</p></div>
+</div>
+<p class="small">Presentation date: 1405/09/15</p>
+</section>
+<section class="slide">
+<div class="eyebrow">01 · Project Background and Scope</div><h2>Research Context and Project Objective</h2>
+<p class="lead">The project re-implements selected fuzzy-control concepts for greenhouse climate regulation and evaluates their behaviour in a software-based simulation.</p>
+<div class="grid">
+<div class="card"><h3>Controlled variables</h3><p>Indoor temperature, relative humidity, soil moisture, and light intensity.</p></div>
+<div class="card"><h3>Control objectives</h3><p>Generate actuator commands according to the difference between measured values and user-defined setpoints.</p></div>
+<div class="card"><h3>Software environment</h3><p>Python-based fuzzy controllers, a numerical greenhouse model, and a Streamlit dashboard.</p></div>
+<div class="card"><h3>Scope boundary</h3><p>The submitted implementation is a software simulation. It does not communicate with physical sensors, actuators, or an IoT platform.</p></div>
+</div>
+<div class="note">The presentation describes the submitted Python files. Hardware components and IoT communication are not presented as implemented features.</div>
+</section>
+<section class="slide">
+<div class="eyebrow">02 · Software Architecture</div><h2>Implemented System Architecture</h2>
+<div class="flow"><span>User-defined setpoints and outdoor conditions</span><b class="arrow">→</b><span>Fuzzy controllers</span><b class="arrow">→</b><span>Actuator commands</span><b class="arrow">→</b><span>Greenhouse state update</span></div>
+<div class="grid">
+<div class="card"><h3><code>fuzzy_logic.py</code></h3><p>Defines membership functions, the Mamdani inference procedure, fuzzy rule sets, and control-output functions.</p></div>
+<div class="card"><h3><code>simulation.py</code></h3><p>Provides the Streamlit interface, simulation state, manual controls, numerical environment updates, history storage, and plots.</p></div>
+</div>
+<p class="small">The simulation runs iteratively while the user has activated the Start control. The latest 50 samples are retained for plotting.</p>
+</section>
+<section class="slide">
+<div class="eyebrow">03 · Fuzzy Inference</div><h2>Mamdani Fuzzy Inference System</h2>
+<p>The controller maps a crisp input value to a crisp control output through fuzzification, rule evaluation, aggregation, and defuzzification.</p>
+<div class="flow"><span>Fuzzification</span><b class="arrow">→</b><span>Rule evaluation</span><b class="arrow">→</b><span>Aggregation</span><b class="arrow">→</b><span>Centroid defuzzification</span></div>
+<div class="grid">
+<div class="card"><h3>Membership evaluation</h3><p>Input membership degrees are calculated using triangular and trapezoidal membership functions.</p></div>
+<div class="card"><h3>Mamdani operators</h3><p>The minimum operator determines rule firing and clips the consequent membership function; the maximum operator aggregates rule outputs.</p></div>
+</div>
+<pre>rule_strength = membership_degree
+clipped_output = min(rule_strength, output_membership)
+aggregated_output = max(all_clipped_outputs)</pre>
+</section>
+<section class="slide">
+<div class="eyebrow">04 · Membership Functions</div><h2>Triangular and Trapezoidal Membership Functions</h2>
+<p>Two basic membership-function shapes are implemented in <code>fuzzy_logic.py</code>. Their parameters define the ranges over which an input belongs to a fuzzy set.</p>
+<div class="grid">
+<div class="card"><h3>Triangular membership function</h3><p><code>trimf(x, a, b, c)</code> defines a triangular set using three parameters: left endpoint, peak, and right endpoint.</p></div>
+<div class="card"><h3>Trapezoidal membership function</h3><p><code>trapmf(x, a, b, c, d)</code> defines a trapezoidal set with a plateau between the two inner parameters.</p></div>
+</div>
+<pre>def trimf(x, a, b, c):
+    return min(
+        clip((x-a)/(b-a), 0, 1),
+        clip((c-x)/(c-b), 0, 1)
+    )
+
+def trapmf(x, a, b, c, d):
+    left  = clip((x-a)/(b-a), 0, 1)
+    right = clip((d-x)/(d-c), 0, 1)
+    return min(left, right)</pre>
+<p class="small">The actual implementation also handles vertical shoulders and degenerate triangular cases to avoid division by zero.</p>
+</section>
+<section class="slide">
+<div class="eyebrow">05 · Rule-Based Control</div><h2>Fuzzy Rules and Defuzzification</h2>
+<p>The implementation defines linguistic sets for the normalized control error and output command.</p>
+<div class="grid">
+<div class="card"><h3>Input linguistic sets</h3><p>Negative (Neg), Zero, and Positive (Pos).</p></div>
+<div class="card"><h3>Output linguistic sets</h3><p>Off, Low, and High.</p></div>
+</div>
+<pre>RULES = [
+    ('Neg',  'Off'),
+    ('Zero', 'Off'),
+    ('Pos',  'High')
+]</pre>
+<p>After aggregation, the crisp output is calculated using the centroid method:</p>
+<pre>u* = sum(x · μ(x)) / sum(μ(x))</pre>
+<div class="note">This code uses a one-input Mamdani rule base for the generic error-driven controllers. It does not implement a two-input error/change-of-error Fuzzy-PI controller or a 25-rule lookup table.</div>
+</section>
+<section class="slide">
+<div class="eyebrow">06 · Control Functions</div><h2>Four Error-Based Control Functions</h2>
+<div class="grid">
+<div class="card"><h3>Cooling fan</h3><p>Uses temperature error: current temperature minus target temperature. A positive error indicates that the greenhouse is warmer than the target.</p></div>
+<div class="card"><h3>Humidity ventilation</h3><p>Uses relative-humidity error: current relative humidity minus its target.</p></div>
+<div class="card"><h3>Irrigation pump</h3><p>Uses soil-moisture error: target soil moisture minus current soil moisture. A positive error indicates that the soil is too dry.</p></div>
+<div class="card"><h3>Supplementary LED</h3><p>Uses illumination error: target light intensity minus current light intensity. A positive error indicates insufficient light.</p></div>
+</div>
+<pre>get_fan_speed(temp, target)
+get_humidity_fan(rh, target)
+get_pump_speed(soil, target)
+get_led_power(light, target)</pre>
+<p class="small">The generic controller normalizes the error, applies the fuzzy rule base, and returns a control value in the range [0, 1].</p>
+</section>
+<section class="slide">
+<div class="eyebrow">07 · Numerical Greenhouse Model</div><h2>Simulation of Environmental Dynamics</h2>
+<p>The greenhouse is represented by numerical state variables. At each simulation step, the model updates these variables using the current actuator commands and outdoor conditions.</p>
+<div class="grid">
+<div class="card"><h3>Temperature</h3><p>Updated using a simplified cooling term based on fan operation and the indoor–outdoor temperature difference, a heating term from sunlight and LED power, and a constant offset.</p></div>
+<div class="card"><h3>Relative humidity</h3><p>Updated using a simplified evaporation contribution and air-exchange term associated with ventilation.</p></div>
+<div class="card"><h3>Soil moisture</h3><p>Increased by pump operation and reduced by a fraction of the evaporation term.</p></div>
+<div class="card"><h3>Light intensity</h3><p>Moves gradually toward a target level determined by outdoor sunlight and supplementary LED power.</p></div>
+</div>
+<div class="note">These are simplified simulation equations in the submitted code, not a validated physical greenhouse model or measured experimental dataset.</div>
+</section>
+<section class="slide">
+<div class="eyebrow">08 · Streamlit Dashboard</div><h2>Interactive Simulation Interface</h2>
+<div class="grid">
+<div class="card"><h3>Setpoint inputs</h3><p>Target temperature, relative humidity, light intensity, and soil moisture.</p></div>
+<div class="card"><h3>Outdoor conditions</h3><p>Outdoor temperature, outdoor relative humidity, and sunlight intensity.</p></div>
+<div class="card"><h3>Manual actuator controls</h3><p>Manual fan, water-pump, and LED percentages. A value of zero selects automatic control.</p></div>
+<div class="card"><h3>Monitoring and visualization</h3><p>Current state metrics and four time-series plots for temperature, air humidity, soil moisture, and light intensity.</p></div>
+</div>
+<p>The dashboard is implemented with Streamlit and Matplotlib. Plot appearance adapts to the Streamlit light or dark theme, and Persian labels are reshaped for right-to-left rendering.</p>
+</section>
+<section class="slide">
+<div class="eyebrow">09 · Execution Workflow</div><h2>One Simulation Iteration</h2>
+<div class="flow"><span>Read user settings</span><b class="arrow">→</b><span>Calculate fuzzy outputs</span><b class="arrow">→</b><span>Update environment state</span><b class="arrow">→</b><span>Store history</span><b class="arrow">→</b><span>Refresh dashboard</span></div>
+<ul>
+<li>The simulation advances only while the Start control is active.</li>
+<li>Automatic fuzzy outputs are used when the corresponding manual control is set to zero.</li>
+<li>The fan is prevented from cooling the greenhouse below the outdoor temperature.</li>
+<li>State histories are truncated to the most recent 50 samples.</li>
+<li>The interface refreshes approximately once per second while running.</li>
+</ul>
+</section>
+<section class="slide">
+<div class="eyebrow">10 · Conclusion and Limitations</div><h2>Summary of the Reimplementation</h2>
+<div class="grid">
+<div class="card"><div class="big">01</div><h3>Fuzzy control</h3><p>Triangular and trapezoidal membership functions, Mamdani inference, and centroid defuzzification.</p></div>
+<div class="card"><div class="big">02</div><h3>Four control outputs</h3><p>Fuzzy control functions for the fan, humidity ventilation, irrigation pump, and supplementary LED.</p></div>
+<div class="card"><div class="big">03</div><h3>Software simulation</h3><p>A simplified greenhouse model integrated with a Streamlit monitoring dashboard.</p></div>
+<div class="card"><div class="big">04</div><h3>Future validation</h3><p>Further work would be required to validate the model against experimental data and to integrate physical sensors, actuators, and IoT communication.</p></div>
+</div>
+<div class="note">This project is an academic reimplementation based on the submitted code. It should not be interpreted as a complete reproduction of hardware or IoT functionality unless those components are separately implemented and tested.</div>
+<p class="small">Thank you</p>
+</section>
+</main>
+<nav class="footer"><button id="prev" type="button">Previous</button><span id="counter">1 / 11</span><button id="next" type="button">Next</button><button id="full" type="button">Full screen</button></nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let index=0;
+function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===index));document.getElementById('counter').textContent=(index+1)+' / '+slides.length;document.getElementById('prev').disabled=index===0;document.getElementById('next').disabled=index===slides.length-1}
+document.getElementById('prev').addEventListener('click',()=>show(index-1));
+document.getElementById('next').addEventListener('click',()=>show(index+1));
+document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')show(index+1);if(e.key==='ArrowLeft'||e.key==='PageUp')show(index-1);if(e.key.toLowerCase()==='f')document.getElementById('full').click()});
+show(0);
+</script>
+</body></html>
