@@ -55,9 +55,9 @@ The interface displays the current greenhouse state and plots the history of tem
 ## Presentations
 
 - [English presentation](presentation.html)
-- [ارائه فارسی: گلخانه هوشمند؛ کنترل و شبیه‌سازی با منطق فازی](ارائه-گلخانه-هوشمند.html)
+- [ارائه فارسی: کنترل فازی و شبیه‌سازی گلخانه هوشمند](presentation-fa.html)
 
-Both presentations follow the same 11-slide structure and describe the implementation in the submitted Python files.
+Both presentations cover the same project scope, implemented controllers, simulation model, dashboard, and limitations. The English version contains 11 slides; the Persian version retains its original 16-slide layout.
 
 ## Technologies and Dependencies
 
@@ -106,7 +106,7 @@ SmartGreenHouse/
 ├── simulation.py        # Streamlit greenhouse simulation
 ├── requirements.txt     # Python dependencies
 ├── presentation.html    # English presentation
-├── ارائه-گلخانه-هوشمند.html # Persian presentation
+├── presentation-fa.html  # Persian presentation
 └── README.md            # Project documentation
 ```
 
