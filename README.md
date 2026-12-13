@@ -52,6 +52,13 @@ The Streamlit application provides an interactive interface for experimenting wi
 
 The interface displays the current greenhouse state and plots the history of temperature, air humidity, soil moisture, and light intensity. Matplotlib charts adapt to the Streamlit light or dark theme.
 
+## Presentations
+
+- [English presentation](presentation.html)
+- [ارائه فارسی: گلخانه هوشمند؛ کنترل و شبیه‌سازی با منطق فازی](ارائه-گلخانه-هوشمند.html)
+
+Both presentations follow the same 11-slide structure and describe the implementation in the submitted Python files.
+
 ## Technologies and Dependencies
 
 - Python
@@ -73,7 +80,7 @@ The interface displays the current greenhouse state and plots the history of tem
 2. Install the dependencies:
 
    ```bash
-   pip install numpy streamlit matplotlib arabic-reshaper python-bidi
+   pip install -r requirements.txt
    ```
 
 3. Make sure the files are named and placed as follows:
@@ -97,7 +104,9 @@ The interface displays the current greenhouse state and plots the history of tem
 SmartGreenHouse/
 ├── fuzzy_logic.py       # Membership functions and fuzzy controllers
 ├── simulation.py        # Streamlit greenhouse simulation
-├── requirements.txt     # Python dependencies (to be added)
+├── requirements.txt     # Python dependencies
+├── presentation.html    # English presentation
+├── ارائه-گلخانه-هوشمند.html # Persian presentation
 └── README.md            # Project documentation
 ```
 
