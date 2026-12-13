@@ -1,0 +1,5 @@
+numpy
+streamlit
+matplotlib
+arabic-reshaper
+python-bidi
