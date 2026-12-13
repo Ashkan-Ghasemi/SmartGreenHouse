@@ -1,44 +1,107 @@
 # SmartGreenHouse
 
-**Academic Research Reimplementation | Smart Greenhouse | Python**
+**Academic Research Reimplementation | Fuzzy Logic | Python | Streamlit**
 
 ## Overview
 
-SmartGreenHouse is a university research reimplementation project based on the published paper *Application of Fuzzy logic and IoT in a small-scale Smart Greenhouse System* (2024).
+SmartGreenHouse is a university project that studies and reimplements aspects of the research paper:
 
-The purpose of this project was to study the original research, understand its proposed methodology, and independently implement the described approach in software. Our work included analyzing the paper, translating its methodology into code, developing a greenhouse simulation, and visualizing the simulation results.
+*Application of Fuzzy logic and IoT in a small-scale Smart Greenhouse System* (2024).
 
-This repository documents an educational reimplementation of existing research. It does **not** claim that the original methodology or scientific contributions were developed by our team, and it does not present the work as a new research method.
+Our goal was to understand the approach described in the paper and build our own software implementation for educational and research purposes. The current implementation includes fuzzy-logic-based control functions and an interactive greenhouse simulation built with Streamlit.
 
-## Project Goals
+This repository is a student team's reimplementation. It does not claim authorship of the original research, methodology, or scientific contributions.
 
-- Study and explain the methodology presented in the original paper.
-- Understand the greenhouse system and its control approach.
-- Reimplement the relevant logic described by the authors.
-- Develop a software simulation of the system.
-- Visualize and examine the behavior and outputs of the simulation.
-- Document the implementation so that the work can be reviewed and reproduced.
+## What We Implemented
 
-## Work Process
+The current codebase contains two main parts:
 
-The project was carried out in three main stages:
+### 1. Fuzzy Logic Controllers (fuzzy_logic.py)
 
-1. **Research and analysis** — reviewing the paper, identifying the system components, and understanding the proposed methodology and experimental process.
-2. **Logic implementation** — translating the relevant control logic and methodology into Python code.
-3. **Simulation and visualization** — running the software model and plotting the resulting behavior for analysis.
+- Triangular and trapezoidal membership functions.
+- A Mamdani fuzzy inference system.
+- Centroid-based defuzzification.
+- Fuzzy control outputs for:
+  - Cooling fan speed based on temperature error.
+  - Ventilation based on humidity error.
+  - Water pump speed based on soil-moisture error.
+  - LED power based on light-level error.
 
-## Technologies
+The controller functions return normalized output values, generally between 0 and 1.
+
+### 2. Interactive Greenhouse Simulation (simulation.py)
+
+The Streamlit application provides an interactive interface for experimenting with the simulated greenhouse.
+
+**User-adjustable inputs include:**
+
+- Target temperature.
+- Target relative humidity.
+- Target light intensity.
+- Target soil moisture.
+- Outdoor temperature and humidity.
+- Sunlight intensity.
+- Manual fan, water-pump, and LED controls.
+
+**The simulation models:**
+
+- Indoor temperature changes through simplified heating and cooling calculations.
+- Relative humidity changes through evaporation and ventilation.
+- Soil-moisture changes through irrigation and evaporation.
+- Light-level changes through sunlight and artificial lighting.
+
+The interface displays the current greenhouse state and plots the history of temperature, air humidity, soil moisture, and light intensity. Matplotlib charts adapt to the Streamlit light or dark theme.
+
+## Technologies and Dependencies
 
 - Python
+- NumPy
+- Streamlit
 - Matplotlib
+- arabic-reshaper
+- python-bidi
 
-Additional libraries and tools will be listed here as the final project files and dependencies are added.
+## Running the Project
 
-## Repository Contents
+1. Clone this repository:
 
-The source code, simulation files, documentation, and dependency list will be organized in this repository. This section will be updated to match the final uploaded project structure.
+   ```bash
+   git clone https://github.com/Ashkan-Ghasemi/SmartGreenHouse.git
+   cd SmartGreenHouse
+   ```
 
-## Original Research
+2. Install the dependencies:
+
+   ```bash
+   pip install numpy streamlit matplotlib arabic-reshaper python-bidi
+   ```
+
+3. Make sure the files are named and placed as follows:
+
+   ```text
+   SmartGreenHouse/
+   ├── fuzzy_logic.py
+   ├── simulation.py
+   └── README.md
+   ```
+
+4. Start the Streamlit application:
+
+   ```bash
+   streamlit run simulation.py
+   ```
+
+## Repository Structure
+
+```text
+SmartGreenHouse/
+├── fuzzy_logic.py       # Membership functions and fuzzy controllers
+├── simulation.py        # Streamlit greenhouse simulation
+├── requirements.txt     # Python dependencies (to be added)
+└── README.md            # Project documentation
+```
+
+## Research Reference
 
 **Thomopoulos, V., Tolis, F., Blounas, T.-F., Tsipianitis, D., & Kavga, A. (2024).**
 
@@ -48,7 +111,7 @@ The source code, simulation files, documentation, and dependency list will be or
 
 https://doi.org/10.1016/j.atech.2024.100446
 
-The original article is published under a Creative Commons license. Please refer to the publisher's article page for the applicable license terms and attribution requirements.
+Please consult the publisher's page for the original article and its applicable license and reuse terms.
 
 ## Project Team
 
@@ -65,14 +128,22 @@ This project was collaboratively developed by:
 - **Instructor:** Dr. Afshari
 - **Project type:** Academic research reimplementation
 
-## Research Integrity and Attribution
+## Scope and Limitations
 
-The research question, original methodology, and scientific contributions described in the reference paper belong to its authors.
+This repository currently provides a **software simulation**. The code shown here does not implement a physical IoT deployment or direct communication with greenhouse sensors and actuators.
 
-The student team independently studied and reimplemented aspects of that work for educational purposes. The code and simulation in this repository represent our implementation; they should not be confused with the authors' original source code or experimental setup.
+The environmental behavior is represented through simplified simulation equations. Therefore, simulation outputs should be interpreted as results of this software model, not as measurements from a real greenhouse or proof of exact experimental reproduction.
 
-Any differences between the paper and our implementation, including assumptions, simplifications, or limitations, should be considered when interpreting the results. The repository documentation will describe these details alongside the corresponding code.
+The implementation may differ from the original paper in details, assumptions, parameter values, or system behavior. These differences should be considered when comparing results.
+
+## Attribution and Research Integrity
+
+The original research, its methodology, and its scientific contributions are credited to the authors listed above.
+
+The student team independently studied the publication and implemented a software version for academic learning. The code in this repository is our implementation and should not be confused with source code released by the original paper's authors.
+
+This project does not claim to introduce a new scientific method or to reproduce every aspect of the original experimental setup.
 
 ## Disclaimer
 
-This project is an educational software reimplementation. It is not a claim of original scientific discovery, an exact reproduction of every experimental condition, or a validated production-ready greenhouse control system.
+This project is intended for educational and academic research purposes. It is not a validated, production-ready greenhouse control system.
