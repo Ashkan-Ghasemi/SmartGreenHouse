@@ -52,13 +52,6 @@ The Streamlit application provides an interactive interface for experimenting wi
 
 The interface displays the current greenhouse state and plots the history of temperature, air humidity, soil moisture, and light intensity. Matplotlib charts adapt to the Streamlit light or dark theme.
 
-## Presentations
-
-- [English presentation](presentation.html)
-- [ارائه فارسی: کنترل فازی و شبیه‌سازی گلخانه هوشمند](presentation-fa.html)
-
-Both presentations cover the same project scope, implemented controllers, simulation model, dashboard, and limitations. The English version contains 11 slides; the Persian version retains its original 16-slide layout.
-
 ## Technologies and Dependencies
 
 - Python
